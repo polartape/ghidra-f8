@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Fairchild F8 / Mostek MK3870 Processor Specification
+
+    Register Model:
+    - A:     8-bit accumulator
+    - W:     8-bit status register (flags: S Z C O I)
+    - ISAR:  6-bit Indirect Scratchpad Address Register
+    - R0-R63: 64-byte scratchpad RAM
+    - PC0:   16-bit program counter
+    - PC1:   16-bit stack register (single level)
+    - DC0:   16-bit data counter
+    - DC1:   16-bit backup data counter
+
+    Special scratchpad aliases:
+    - J (R9):   Status backup
+    - HU (R10): DC0 high backup
+    - HL (R11): DC0 low backup
+    - KU (R12): PC1 high backup
+    - KL (R13): PC1 low backup
+    - QU (R14): PC0/DC0 high backup
+    - QL (R15): PC0/DC0 low backup
+-->
+<processor_spec>
+
+    <programcounter register="PC0"/>
+
+    <volatile outputop="OUT" inputop="IN">
+        <range space="io" first="0x0" last="0xFF"/>
+    </volatile>
+
+    <default_symbols>
+        <!-- Reset vector - execution begins at address 0 -->
+        <symbol name="RESET" address="ram:0x0000" entry="true"/>
+
+        <!-- I/O port names (3850 CPU ports) -->
+        <symbol name="PORT0" address="io:0x00"/>
+        <symbol name="PORT1" address="io:0x01"/>
+    </default_symbols>
+
+</processor_spec>
