@@ -26,6 +26,8 @@
 
     <global>
         <range space="ram"/>
+        <range space="scratchpad"/>
+        <range space="io"/>
     </global>
 
     <stackpointer register="PC1" space="ram"/>

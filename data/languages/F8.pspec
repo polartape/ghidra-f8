@@ -1,25 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Fairchild F8 / Mostek MK3870 Processor Specification
+    Fairchild F8 - Generic Processor Specification
 
-    Register Model:
-    - A:     8-bit accumulator
-    - W:     8-bit status register (flags: S Z C O I)
-    - ISAR:  6-bit Indirect Scratchpad Address Register
-    - R0-R63: 64-byte scratchpad RAM
-    - PC0:   16-bit program counter
-    - PC1:   16-bit stack register (single level)
-    - DC0:   16-bit data counter
-    - DC1:   16-bit backup data counter
+    Minimal pspec for unknown or generic F8-family firmware.
+    Only defines RESET vector and CPU ports.
 
-    Special scratchpad aliases:
-    - J (R9):   Status backup
-    - HU (R10): DC0 high backup
-    - HL (R11): DC0 low backup
-    - KU (R12): PC1 high backup
-    - KL (R13): PC1 low backup
-    - QU (R14): PC0/DC0 high backup
-    - QL (R15): PC0/DC0 low backup
+    For specific variants with correct interrupt vectors, use:
+    - MK3870.pspec: Timer ($020) + External ($0A0) vectors
+    - MK3873.pspec: Timer + Serial RX ($060) + External + Serial TX ($0E0)
+    - F3850.pspec:  Multi-chip with programmable vectors
 -->
 <processor_spec>
 
@@ -30,10 +19,10 @@
     </volatile>
 
     <default_symbols>
-        <!-- Reset vector - execution begins at address 0 -->
+        <!-- Reset vector - the only universally fixed entry point -->
         <symbol name="RESET" address="ram:0x0000" entry="true"/>
 
-        <!-- I/O port names (3850 CPU ports) -->
+        <!-- CPU I/O ports (common to all F8 variants) -->
         <symbol name="PORT0" address="io:0x00"/>
         <symbol name="PORT1" address="io:0x01"/>
     </default_symbols>
